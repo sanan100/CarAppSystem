@@ -1,69 +1,96 @@
-README
- · MD
 🚗 CarAppSystem
 
-Avtomobillərin idarə olunması üçün sadə və rahat sistem 🔧
+A console-based car management application written in Python 🐍. It lets you add, view, update, delete and sort cars through a simple text menu. Input is validated so that invalid data (empty fields, wrong numbers, unrealistic years or prices) is rejected. ✅
 
-Görseli göster Görseli göster
+✨ Features
+➕ Add a car with brand, model, price, year and color (the ID is generated automatically)
+🔎 View a single car by its ID
+📋 View all cars in the garage
+✏️ Update a car: change its price or color
+🗑️ Delete a car by ID
+🔃 Sort cars by price or by year, in ascending or descending order
+🛡️ Input validation:
+text fields cannot be empty
+numeric fields accept only valid numbers (the program asks again on wrong input)
+the year must be between 1886 and 2026
+the price must be greater than 0
+🛠️ Tech Stack
+Language: Python 3.12+ 🐍
+Concepts: CRUD operations, functions and modules, input validation, exception handling, list sorting with lambda
+Dependencies: none (standard library only)
+📂 Project Structure
+CarAppSystem/
+├── main.py     # Entry point: shows the menu and routes the user's choice
+├── cars.py     # Car operations: add, show, update, delete, sort
+├── utils.py    # Helper functions for validated input (getInt, getFloat, getText)
+└── README.md
+🧩 How the files work together
+File	Responsibility
+🖥️ main.py	Runs the main loop, prints the menu and calls the right function
+🚘 cars.py	Stores the cars in a list of dictionaries and contains all CRUD and sorting logic
+🧰 utils.py	Reusable input helpers that keep asking until the user enters valid data
 
-📖 Layihə haqqında
+Each car is stored as a dictionary:
 
-CarAppSystem avtomobillər, sahiblər və əlaqəli əməliyyatların vahid sistemdə idarə olunması üçün hazırlanmış tətbiqdir. Məqsəd məlumatların saxlanmasını, axtarılmasını və yenilənməsini sürətli və səliqəli etməkdir. 🎯
-
-✨ Funksiyalar
-🚘 Avtomobil əlavə etmək, redaktə etmək və silmək
-🔍 Avtomobilləri marka, model və ya il üzrə axtarmaq
-👤 İstifadəçi / sahib məlumatlarının idarə olunması
-📋 Avtomobillərin siyahı şəklində göstərilməsi
-💾 Məlumatların təhlükəsiz saxlanması
-🛠️ Xidmət və təmir qeydlərinin izlənməsi
-
-✏️ Bu siyahını layihənizdə həqiqətən olan funksiyalara uyğun dəyişin.
-
-🧰 İstifadə olunan texnologiyalar
-Texnologiya	Təyinatı
-💻 C# / .NET	Əsas proqramlaşdırma dili
-🗄️ SQL / Verilənlər bazası	Məlumatların saxlanması
-🎨 İnterfeys	İstifadəçi ilə qarşılıqlı əlaqə
-🔧 Git & GitHub	Versiya nəzarəti
-
-✏️ Öz texnologiyalarınıza görə cədvəli yeniləyin.
-
-🚀 Quraşdırma və işə salma
-1️⃣ Layihəni klonlayın
+python
+{
+    "id": 1,
+    "brand": "Toyota",
+    "model": "Corolla",
+    "price": 15000.0,
+    "year": 2018,
+    "color": "White"
+}
+🚀 Getting Started
+✅ Prerequisites
+Python 3.12 or newer (download)
+📥 Installation
 bash
 git clone https://github.com/sanan100/CarAppSystem.git
-2️⃣ Qovluğa daxil olun
-bash
 cd CarAppSystem
-3️⃣ Layihəni açın və işə salın
-Visual Studio ilə .sln faylını açın və Start (▶️) düyməsinə basın
-Və ya terminalda:
+▶️ Run
 bash
-dotnet restore
-dotnet run
-📂 Layihə strukturu
-CarAppSystem/
-├── 📁 Models/        # Verilənlər modelləri
-├── 📁 Services/      # Biznes məntiqi
-├── 📁 Data/          # Verilənlər bazası ilə iş
-├── 📄 Program.cs     # Giriş nöqtəsi
-└── 📄 README.md      # Bu fayl
+python main.py
 
-✏️ Real qovluq strukturunuza uyğun düzəldin.
+No external packages are required. 🎉
 
-🤝 Töhfə vermək
-🍴 Layihəni Fork edin
-🌿 Yeni branch yaradın: git checkout -b feature/yeni-funksiya
-💬 Dəyişiklikləri commit edin: git commit -m "Yeni funksiya əlavə edildi"
-📤 Push edin: git push origin feature/yeni-funksiya
-🔃 Pull Request açın
-👨‍💻 Müəllif
+🎮 Usage
 
-Sanan — @sanan100 🌟
+When the program starts, the main menu appears:
 
-📄 Lisenziya
+1. addCar
+2. showCar
+3. showAllCars
+4. updateCars
+5. deleteCar
+6. filterCars
+7. break
 
-Bu layihə MIT lisenziyası ilə paylaşılır. 📜
+Enter the number of the action you want and follow the prompts.
 
-⭐ Layihəni bəyəndinizsə, ulduz verməyi unutmayın! 🚗💨
+Option	What it does
+1 ➕	Add a new car
+2 🔎	Show one car by its ID
+3 📋	Show all cars
+4 ✏️	Update the price or color of a car
+5 🗑️	Delete a car by ID
+6 🔃	Open the sorting menu (by price or by year)
+7 🚪	Exit the program
+
+💡 Sorting reorders the list of cars. Use Show All Cars afterwards to see the sorted result.
+
+⚠️ Current Limitations
+💾 Data is stored in memory only, so all cars are lost when the program closes
+🖥️ Console interface only
+🔤 Search by brand or model is not implemented yet
+🔮 Planned Improvements
+🗄️ Save data permanently with JSON files or SQLite
+🔍 Search and filter by brand, model or color
+🧱 Refactor cars into a Car class (object-oriented design)
+🧪 Add unit tests with pytest
+🌐 Add a web or graphical interface
+👨‍💻 Author
+
+Sanan Ismayilzadeh 🐙 GitHub: @sanan100 📧 Email: ismayilzadesenan44@gmail.com
+
+⭐ If you like this project, feel free to give it a star!
